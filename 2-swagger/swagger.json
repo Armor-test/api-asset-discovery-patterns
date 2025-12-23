@@ -1,0 +1,37 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Orders Tracking API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/orders/status": {
+      "get": {
+        "summary": "Get order status",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update order status",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/orders/tracking": {
+      "get": {
+        "summary": "Get tracking information",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  }
+}

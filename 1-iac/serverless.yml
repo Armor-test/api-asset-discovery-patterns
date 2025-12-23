@@ -1,0 +1,32 @@
+service: products-api
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-1
+
+functions:
+  getProducts:
+    handler: handler.getProducts
+    events:
+      - http:
+          path: /products
+          method: GET
+      - httpApi:
+          path: /products/{id}
+          method: GET
+
+  createProduct:
+    handler: handler.createProduct
+    events:
+      - http:
+          path: /products
+          method: POST
+
+  # Proxy route - catch-all pattern
+  productProxy:
+    handler: handler.proxy
+    events:
+      - http:
+          path: /products/{proxy+}
+          method: ANY

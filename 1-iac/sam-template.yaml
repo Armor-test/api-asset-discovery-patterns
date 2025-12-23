@@ -1,0 +1,28 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Products API using SAM
+
+Resources:
+  SearchProductsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: index.searchProducts
+      Runtime: nodejs18.x
+      Events:
+        SearchApi:
+          Type: Api
+          Properties:
+            Path: /products/search
+            Method: GET
+
+  GetCategoriesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: index.getCategories
+      Runtime: nodejs18.x
+      Events:
+        CategoriesApi:
+          Type: Api
+          Properties:
+            Path: /products/categories
+            Method: GET
